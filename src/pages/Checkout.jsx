@@ -191,10 +191,10 @@ export default function Checkout() {
                 <button
                     onClick={handlePlaceOrder}
                     disabled={isPlacingOrder}
-                    className={`w-full py-4 rounded-xl font-bold text-lg shadow-lg transition-all ${isPlacingOrder
+                    className={`w-full py-4 rounded-xl font-bold text-lg shadow-lg transition-all text-white ${isPlacingOrder
                             ? 'bg-gray-400 cursor-not-allowed'
                             : 'bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 active:scale-95'
-                        } text-white`}
+                        }`}
                 >
                     {isPlacingOrder ? 'Placing Order...' : `Place Order - ₹${grandTotal}`}
                 </button>
