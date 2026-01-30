@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import FoodCard from '../components/FoodCard';
+import CartSummary from '../components/CartSummary';
 import { menuItems, categories } from '../data/menuData';
 
 export default function CustomerMenu() {
@@ -24,8 +25,8 @@ export default function CustomerMenu() {
                             key={cat}
                             onClick={() => setActiveCategory(cat)}
                             className={`px-4 py-2 rounded-full whitespace-nowrap text-sm font-medium transition-colors ${activeCategory === cat
-                                    ? "bg-blue-600 text-white shadow-md"
-                                    : "bg-gray-100 text-gray-600 hover:bg-gray-200"
+                                ? "bg-blue-600 text-white shadow-md"
+                                : "bg-gray-100 text-gray-600 hover:bg-gray-200"
                                 }`}
                         >
                             {cat}
@@ -40,6 +41,8 @@ export default function CustomerMenu() {
                     <FoodCard key={item.id} item={item} />
                 ))}
             </div>
+
+            <CartSummary />
         </div>
     );
 }
