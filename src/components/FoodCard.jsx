@@ -1,10 +1,26 @@
 import { Plus, Minus } from 'lucide-react';
 import ImageWithFallback from './ImageWithFallback';
 import { useCart } from '../context/CartContext';
+import { useToast } from '../context/ToastContext';
 
 export default function FoodCard({ item }) {
     const { addToCart, removeFromCart, getItemQty } = useCart();
+    const { showToast } = useToast();
     const qty = getItemQty(item.id);
+
+    const handleAddToCart = () => {
+        addToCart(item);
+        if (qty === 0) {
+            showToast(`${item.name} added to cart!`, 'success');
+        }
+    };
+
+    const handleRemoveFromCart = () => {
+        removeFromCart(item.id);
+        if (qty === 1) {
+            showToast(`${item.name} removed from cart`, 'info');
+        }
+    };
 
     return (
         <div className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden flex flex-col h-full transform transition-all duration-300 hover:shadow-md">
@@ -35,7 +51,7 @@ export default function FoodCard({ item }) {
                     {qty > 0 ? (
                         <div className="flex items-center bg-blue-50 rounded-lg border border-blue-100 shadow-sm overflow-hidden">
                             <button
-                                onClick={() => removeFromCart(item.id)}
+                                onClick={handleRemoveFromCart}
                                 className="w-9 h-9 flex items-center justify-center text-blue-600 hover:bg-blue-100 active:bg-blue-200 transition-colors"
                                 aria-label="Decrease quantity"
                             >
@@ -43,7 +59,7 @@ export default function FoodCard({ item }) {
                             </button>
                             <span className="w-8 text-center font-bold text-blue-800 text-sm">{qty}</span>
                             <button
-                                onClick={() => addToCart(item)}
+                                onClick={handleAddToCart}
                                 className="w-9 h-9 flex items-center justify-center text-blue-600 hover:bg-blue-100 active:bg-blue-200 transition-colors"
                                 aria-label="Increase quantity"
                             >
@@ -52,7 +68,7 @@ export default function FoodCard({ item }) {
                         </div>
                     ) : (
                         <button
-                            onClick={() => addToCart(item)}
+                            onClick={handleAddToCart}
                             className="bg-blue-600 text-white py-2 px-4 rounded-lg hover:bg-blue-700 active:bg-blue-800 transition-colors flex items-center gap-2 shadow-md hover:shadow-lg transform active:scale-95"
                         >
                             <Plus size={18} />
