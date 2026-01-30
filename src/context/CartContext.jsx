@@ -34,8 +34,39 @@ export function CartProvider({ children }) {
     const cartTotal = items.reduce((sum, item) => sum + (item.price * item.qty), 0);
     const cartCount = items.reduce((sum, item) => sum + item.qty, 0);
 
+    const clearCart = () => {
+        setItems([]);
+    };
+
+    const placeOrder = (tableNumber, instructions) => {
+        // Generate a random order ID
+        const orderId = 'ORD' + Date.now().toString().slice(-8);
+
+        // Store order details (in a real app, this would go to a backend)
+        const orderDetails = {
+            orderId,
+            items: [...items],
+            tableNumber,
+            instructions,
+            subtotal: cartTotal,
+            tax: Math.round(cartTotal * 0.05),
+            serviceCharge: 20,
+            grandTotal: cartTotal + Math.round(cartTotal * 0.05) + 20,
+            timestamp: new Date().toISOString(),
+            status: 'pending'
+        };
+
+        // Store in sessionStorage for the success page
+        sessionStorage.setItem('lastOrder', JSON.stringify(orderDetails));
+
+        // Clear the cart
+        clearCart();
+
+        return orderId;
+    };
+
     return (
-        <CartContext.Provider value={{ items, addToCart, removeFromCart, getItemQty, cartTotal, cartCount }}>
+        <CartContext.Provider value={{ items, addToCart, removeFromCart, getItemQty, cartTotal, cartCount, clearCart, placeOrder }}>
             {children}
         </CartContext.Provider>
     );
