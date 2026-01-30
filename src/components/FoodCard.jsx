@@ -1,13 +1,14 @@
 import { Plus } from 'lucide-react';
+import ImageWithFallback from './ImageWithFallback';
 
 export default function FoodCard({ item }) {
     return (
         <div className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden flex flex-col h-full">
             <div className="relative h-48 overflow-hidden">
-                <img
+                <ImageWithFallback
                     src={item.image}
                     alt={item.name}
-                    className="w-full h-full object-cover"
+                    className="w-full h-full object-cover transition-transform hover:scale-105 duration-300"
                 />
                 <div className="absolute top-2 right-2">
                     {item.isVeg ? (
