@@ -7,6 +7,7 @@ export const menuItems = [
         price: 180,
         category: "Burger",
         isVeg: false,
+        isPopular: true,
         image: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=500&auto=format&fit=crop&q=60",
         description: "Juicy patty with cheddar cheese and fresh veggies"
     },
@@ -16,6 +17,7 @@ export const menuItems = [
         price: 150,
         category: "Burger",
         isVeg: true,
+        isPopular: true,
         image: "https://images.unsplash.com/photo-1550547660-d9450f859349?w=500&auto=format&fit=crop&q=60",
         description: "Crispy veg patty with special sauce"
     },
@@ -25,6 +27,7 @@ export const menuItems = [
         price: 250,
         category: "Pizza",
         isVeg: true,
+        isPopular: true,
         image: "https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=500&auto=format&fit=crop&q=60",
         description: "Classic tomato base with mozzarella cheese"
     },
