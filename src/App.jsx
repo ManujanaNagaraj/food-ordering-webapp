@@ -1,9 +1,25 @@
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { CartProvider } from './context/CartContext';
+import { ToastProvider } from './context/ToastContext';
+import CustomerMenu from './pages/CustomerMenu';
+import Checkout from './pages/Checkout';
+import OrderSuccess from './pages/OrderSuccess';
+
 function App() {
   return (
-    <div style={{ padding: '20px', fontFamily: 'Arial' }}>
-      <h1 style={{ color: 'blue', fontSize: '32px' }}>Hello! App is Working!</h1>
-      <p>If you see this, React is rendering.</p>
-    </div>
+    <BrowserRouter>
+      <ToastProvider>
+        <CartProvider>
+          <div className="min-h-screen bg-gray-50">
+            <Routes>
+              <Route path="/" element={<CustomerMenu />} />
+              <Route path="/checkout" element={<Checkout />} />
+              <Route path="/success" element={<OrderSuccess />} />
+            </Routes>
+          </div>
+        </CartProvider>
+      </ToastProvider>
+    </BrowserRouter>
   );
 }
 
