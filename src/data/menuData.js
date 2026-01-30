@@ -1,0 +1,58 @@
+export const categories = ["All", "Burger", "Pizza", "Beverages", "Sides"];
+
+export const menuItems = [
+    {
+        id: 1,
+        name: "Classic Cheese Burger",
+        price: 180,
+        category: "Burger",
+        isVeg: false,
+        image: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=500&auto=format&fit=crop&q=60",
+        description: "Juicy patty with cheddar cheese and fresh veggies"
+    },
+    {
+        id: 2,
+        name: "Veggie Supreme",
+        price: 150,
+        category: "Burger",
+        isVeg: true,
+        image: "https://images.unsplash.com/photo-1550547660-d9450f859349?w=500&auto=format&fit=crop&q=60",
+        description: "Crispy veg patty with special sauce"
+    },
+    {
+        id: 3,
+        name: "Margherita Pizza",
+        price: 250,
+        category: "Pizza",
+        isVeg: true,
+        image: "https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=500&auto=format&fit=crop&q=60",
+        description: "Classic tomato base with mozzarella cheese"
+    },
+    {
+        id: 4,
+        name: "Pepperoni Feast",
+        price: 320,
+        category: "Pizza",
+        isVeg: false,
+        image: "https://images.unsplash.com/photo-1628840042765-356cda07504e?w=500&auto=format&fit=crop&q=60",
+        description: "Loaded with pepperoni slices"
+    },
+    {
+        id: 5,
+        name: "Crispy French Fries",
+        price: 90,
+        category: "Sides",
+        isVeg: true,
+        image: "https://images.unsplash.com/photo-1573080496987-a2267f5664ec?w=500&auto=format&fit=crop&q=60",
+        description: "Golden salted fries"
+    },
+    {
+        id: 6,
+        name: "Cola",
+        price: 60,
+        category: "Beverages",
+        isVeg: true,
+        image: "https://images.unsplash.com/photo-1622483767028-3f66f32aef97?w=500&auto=format&fit=crop&q=60",
+        description: "Chilled fresh cola"
+    }
+];
