@@ -23,18 +23,25 @@ export default function FoodCard({ item }) {
     };
 
     return (
-        <div className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden flex flex-col h-full transform transition-all duration-300 hover:shadow-md">
+        <div className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden flex flex-col h-full transform transition-all duration-300 hover:shadow-xl">
             <div className="relative h-48 overflow-hidden">
                 <ImageWithFallback
                     src={item.image}
                     alt={item.name}
                     className="w-full h-full object-cover transition-transform hover:scale-105 duration-300"
                 />
-                <div className="absolute top-2 right-2">
+                {item.isPopular && (
+                    <div className="absolute top-3 left-3">
+                        <span className="bg-orange-500 text-white text-xs px-3 py-1.5 rounded-full font-medium shadow-lg flex items-center gap-1">
+                            ⭐ Popular
+                        </span>
+                    </div>
+                )}
+                <div className="absolute bottom-3 left-3">
                     {item.isVeg ? (
-                        <span className="bg-green-100 text-green-700 text-xs px-2 py-1 rounded-full font-medium border border-green-200 shadow-sm">Veg</span>
+                        <span className="bg-white text-green-600 text-xs px-2 py-1 rounded font-bold border-2 border-green-600 shadow-sm">■ VEG</span>
                     ) : (
-                        <span className="bg-red-100 text-red-700 text-xs px-2 py-1 rounded-full font-medium border border-red-200 shadow-sm">Non-Veg</span>
+                        <span className="bg-white text-red-600 text-xs px-2 py-1 rounded font-bold border-2 border-red-600 shadow-sm">■ NON-VEG</span>
                     )}
                 </div>
             </div>
@@ -49,18 +56,18 @@ export default function FoodCard({ item }) {
                     <span className="font-bold text-lg text-gray-900">₹{item.price}</span>
 
                     {qty > 0 ? (
-                        <div className="flex items-center bg-blue-50 rounded-lg border border-blue-100 shadow-sm overflow-hidden">
+                        <div className="flex items-center bg-orange-50 rounded-lg border border-orange-200 shadow-sm overflow-hidden">
                             <button
                                 onClick={handleRemoveFromCart}
-                                className="w-9 h-9 flex items-center justify-center text-blue-600 hover:bg-blue-100 active:bg-blue-200 transition-colors"
+                                className="w-9 h-9 flex items-center justify-center text-orange-600 hover:bg-orange-100 active:bg-orange-200 transition-colors"
                                 aria-label="Decrease quantity"
                             >
                                 <Minus size={16} />
                             </button>
-                            <span className="w-8 text-center font-bold text-blue-800 text-sm">{qty}</span>
+                            <span className="w-8 text-center font-bold text-orange-800 text-sm">{qty}</span>
                             <button
                                 onClick={handleAddToCart}
-                                className="w-9 h-9 flex items-center justify-center text-blue-600 hover:bg-blue-100 active:bg-blue-200 transition-colors"
+                                className="w-9 h-9 flex items-center justify-center text-orange-600 hover:bg-orange-100 active:bg-orange-200 transition-colors"
                                 aria-label="Increase quantity"
                             >
                                 <Plus size={16} />
@@ -69,10 +76,10 @@ export default function FoodCard({ item }) {
                     ) : (
                         <button
                             onClick={handleAddToCart}
-                            className="bg-blue-600 text-white py-2 px-4 rounded-lg hover:bg-blue-700 active:bg-blue-800 transition-colors flex items-center gap-2 shadow-md hover:shadow-lg transform active:scale-95"
+                            className="bg-orange-500 text-white py-2 px-5 rounded-lg hover:bg-orange-600 active:bg-orange-700 transition-colors flex items-center gap-2 shadow-md hover:shadow-lg transform active:scale-95 font-medium"
                         >
                             <Plus size={18} />
-                            <span className="font-medium">Add</span>
+                            <span>Add</span>
                         </button>
                     )}
                 </div>
