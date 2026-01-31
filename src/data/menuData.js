@@ -1,4 +1,4 @@
-export const categories = ["All", "Burger", "Pizza", "Beverages", "Sides"];
+export const categories = ["All", "Burger", "Pizza", "Beverages", "Sides", "Desserts"];
 
 export const menuItems = [
     {
@@ -57,5 +57,43 @@ export const menuItems = [
         isVeg: true,
         image: "https://images.unsplash.com/photo-1622483767028-3f66f32aef97?w=500&auto=format&fit=crop&q=60",
         description: "Chilled fresh cola"
+    },
+    {
+        id: 7,
+        name: "Chicken Burger",
+        price: 200,
+        category: "Burger",
+        isVeg: false,
+        isPopular: true,
+        image: "https://images.unsplash.com/photo-1606755962773-d324e0a13086?w=500&auto=format&fit=crop&q=60",
+        description: "Grilled chicken with lettuce and mayo"
+    },
+    {
+        id: 8,
+        name: "Onion Rings",
+        price: 110,
+        category: "Sides",
+        isVeg: true,
+        image: "https://images.unsplash.com/photo-1639024471283-03518883512d?w=500&auto=format&fit=crop&q=60",
+        description: "Crispy battered onion rings"
+    },
+    {
+        id: 9,
+        name: "Chocolate Brownie",
+        price: 140,
+        category: "Desserts",
+        isVeg: true,
+        isPopular: true,
+        image: "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=500&auto=format&fit=crop&q=60",
+        description: "Warm chocolate brownie with ice cream"
+    },
+    {
+        id: 10,
+        name: "Iced Coffee",
+        price: 120,
+        category: "Beverages",
+        isVeg: true,
+        image: "https://images.unsplash.com/photo-1517487881594-2787fef5ebf7?w=500&auto=format&fit=crop&q=60",
+        description: "Cold brew coffee with ice"
     }
 ];
